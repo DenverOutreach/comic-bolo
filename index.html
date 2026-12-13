@@ -87,9 +87,35 @@ const comics = [
     coverAlt: "Batman '89: Echoes #2B, Daniel Warren Johnson variant cover",
     tags: ["Variant cover", "Daniel Warren Johnson"],
     note: "Cover B cardstock variant illustrated by Daniel Warren Johnson.",
-    valueNote: "Sold for $150 on 12/09/26",
-    mcsUrl: "https://www.mycomicshop.com/search?TID=59723348"
+    valueNote: "Sold for $150 on 12/09/26"
+  },
+  {
+    id: "sonic-196",
+    title: "Sonic the Hedgehog",
+    issue: "#196",
+    year: "2009",
+    addedAt: "2026-12-13T20:00:00-07:00",
+    publisher: "Archie",
+    cover: "https://www.retromags.com/rmg_fs/gallery_imgs/monthly_2019_07/large.993413505_SonictheHedgehog196%28March2009%29.jpg.a1b3820fb53c5de6e67418b91b9d652a.jpg",
+    coverAlt: "Sonic the Hedgehog #196 cover featuring Scourge and Sonic in the rain",
+    tags: ["Super Scourge"],
+    note: "Archie-era issue featuring the Super Scourge storyline.",
+    valueNote: "Sold for $110 on 12/10/26"
+  },
+  {
+    id: "sonic-98",
+    title: "Sonic the Hedgehog",
+    issue: "#98",
+    year: "2001",
+    addedAt: "2026-12-13T20:01:00-07:00",
+    publisher: "Archie",
+    cover: "https://vignette.wikia.nocookie.net/archiesonic/images/a/ab/ArchieSonic98CoverHD.png/revision/latest?cb=20181221133135",
+    coverAlt: "Sonic the Hedgehog #98 cover with Sonic and the Sonic Adventure 2 logo",
+    tags: ["First appearance: Shadow", "Sonic Adventure 2"],
+    note: "First appearance of Shadow the Hedgehog.",
+    valueNote: "Sold for $140 on 11/23/26"
   }
+]
 ];
 const found = new Set(JSON.parse(localStorage.getItem("comic-bolo-found") || "[]"));
 const list = document.getElementById("list");
@@ -155,10 +181,8 @@ function render(){
         '<p>' + esc(c.note) + '</p>' +
         valueLine +
         '<div class="actions">' +
-          '<a class="button" href="' + esc(c.mcsUrl) + '" target="_blank" rel="noopener">MyComicShop listing</a>' +
           '<button class="' + (isFound ? "found" : "") + '" data-found="' + esc(c.id) + '">' + (isFound ? "Found in a box" : "Mark as found") + '</button>' +
         '</div>' +
-        '<div class="source">Cover image and issue details: <a href="' + esc(c.mcsUrl) + '" target="_blank" rel="noopener">MyComicShop</a>.</div>' +
       '</div>' +
     '</details>';
   }).join("") || '<div class="empty">No comics match those filters.</div>';
