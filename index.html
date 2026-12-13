@@ -57,7 +57,7 @@
     <div>
       <div class="eyebrow">Collector's quick reference</div>
       <h1>Comic BOLO</h1>
-      <p>Books to look for. Tap a cover for issue details and your approximate value.</p>
+      <p>Books to look for. Tap a cover for issue details and your value note.</p>
     </div>
     <div class="count" id="count" aria-live="polite"></div>
   </header>
@@ -68,7 +68,7 @@
     <button id="allBtn" type="button" class="active" aria-pressed="true">All books</button>
   </div>
   <section class="list" id="list" aria-label="Comic books to look for"></section>
-  <footer>Approximate values are supplied with each entry. Found marks are saved in this browser.</footer>
+  <footer>Value notes are supplied with each entry. Found marks are saved in this browser.</footer>
 </main>
 <div class="cover-modal" id="coverModal" role="dialog" aria-modal="true" aria-label="Enlarged comic cover" hidden>
   <button type="button" id="closeCover" aria-label="Close enlarged cover">X</button>
@@ -87,7 +87,7 @@ const comics = [
     coverAlt: "Batman '89: Echoes #2B, Daniel Warren Johnson variant cover",
     tags: ["Variant cover", "Daniel Warren Johnson"],
     note: "Cover B cardstock variant illustrated by Daniel Warren Johnson.",
-    approxValue: "",
+    valueNote: "Sold for $150 on 12/09/26",
     mcsUrl: "https://www.mycomicshop.com/search?TID=59723348"
   }
 ];
@@ -138,8 +138,8 @@ function render(){
 
   list.innerHTML = visible.map(c => {
     const isFound = found.has(c.id);
-    const valueLine = c.approxValue
-      ? '<p class="value-note"><strong>Approximate value:</strong> ' + esc(c.approxValue) + '</p>'
+    const valueLine = c.valueNote
+      ? '<p class="value-note"><strong>Value note:</strong> ' + esc(c.valueNote) + '</p>'
       : "";
     return '<details class="card">' +
       '<summary>' +
