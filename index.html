@@ -91,7 +91,7 @@ function render(){
       <summary>
         <img class="cover" src="${esc(c.cover)}" alt="${esc(c.coverAlt)}" loading="lazy">
         <div class="meta">
-          <div class="publisher">${esc(c.publisher)} � ${esc(c.year)}</div>
+          <div class="publisher">${esc(c.publisher)} | ${esc(c.year)}</div>
           <h2>${esc(c.title)}</h2>
           <div class="issue">Issue ${esc(c.issue)}</div>
           <div class="chips">${c.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>
@@ -104,9 +104,9 @@ function render(){
           <a class="button" href="${esc(c.ebayUrl)}" target="_blank" rel="noopener">Raw sold listings</a>
           <a class="button" href="${esc(c.mcsUrl)}" target="_blank" rel="noopener">MyComicShop listing</a>
           <a class="button" href="${esc(c.priceUrl)}" target="_blank" rel="noopener">Price history</a>
-          <button class="${isFound ? "found" : ""}" data-found="${esc(c.id)}">${isFound ? "� Found in a box" : "Mark as found"}</button>
+          <button class="${isFound ? "found" : ""}" data-found="${esc(c.id)}">${isFound ? "| Found in a box" : "Mark as found"}</button>
         </div>
-        <div class="source">Cover image: <a href="${esc(c.cover)}" target="_blank" rel="noopener">MyComicShop</a>. Sources: <a href="${esc(c.mcsUrl)}" target="_blank" rel="noopener">issue details</a> � <a href="${esc(c.priceUrl)}" target="_blank" rel="noopener">historical sales</a>.</div>
+        <div class="source">Cover image: <a href="${esc(c.cover)}" target="_blank" rel="noopener">MyComicShop</a>. Sources: <a href="${esc(c.mcsUrl)}" target="_blank" rel="noopener">issue details</a> | <a href="${esc(c.priceUrl)}" target="_blank" rel="noopener">historical sales</a>.</div>
       </div>
     </details>`;
   }).join("") || '<div class="empty">No comics match that search.</div>';
