@@ -70,6 +70,10 @@
   <section class="list" id="list" aria-label="Comic books to look for"></section>
   <footer>Approximate values are supplied with each entry. Found marks are saved in this browser.</footer>
 </main>
+<div class="cover-modal" id="coverModal" role="dialog" aria-modal="true" aria-label="Enlarged comic cover" hidden>
+  <button type="button" id="closeCover" aria-label="Close enlarged cover">X</button>
+  <img id="coverModalImage" alt="">
+</div>
 <script>
 const comics = [
   {
@@ -93,7 +97,25 @@ const search = document.getElementById("search");
 const publisherFilter = document.getElementById("publisherFilter");
 const recentBtn = document.getElementById("recentBtn");
 const allBtn = document.getElementById("allBtn");
-let recentOnly = false;\nconst coverModal = document.getElementById("coverModal");\nconst coverModalImage = document.getElementById("coverModalImage");\nconst closeCoverButton = document.getElementById("closeCover");\nlet previousCover = null;\nfunction openCover(image){\n  previousCover = image;\n  coverModalImage.src = image.currentSrc || image.src;\n  coverModalImage.alt = image.alt;\n  coverModal.hidden = false;\n  document.body.style.overflow = "hidden";\n  closeCoverButton.focus();\n}\nfunction closeCover(){\n  coverModal.hidden = true;\n  coverModalImage.removeAttribute("src");\n  document.body.style.overflow = "";\n  if (previousCover) previousCover.focus();\n}
+let recentOnly = false;
+const coverModal = document.getElementById("coverModal");
+const coverModalImage = document.getElementById("coverModalImage");
+const closeCoverButton = document.getElementById("closeCover");
+let previousCover = null;
+function openCover(image){
+  previousCover = image;
+  coverModalImage.src = image.currentSrc || image.src;
+  coverModalImage.alt = image.alt;
+  coverModal.hidden = false;
+  document.body.style.overflow = "hidden";
+  closeCoverButton.focus();
+}
+function closeCover(){
+  coverModal.hidden = true;
+  coverModalImage.removeAttribute("src");
+  document.body.style.overflow = "";
+  if (previousCover) previousCover.focus();
+}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(){
   const publishers = [...new Set(comics.map(c => c.publisher))].sort((a,b) => a.localeCompare(b));
@@ -141,7 +163,12 @@ function render(){
     '</details>';
   }).join("") || '<div class="empty">No comics match those filters.</div>';
 
-  list.querySelectorAll(".cover").forEach(image => image.addEventListener("click", e => {\n    e.preventDefault(); e.stopPropagation();\n    openCover(image);\n  }));\n\n  list.querySelectorAll("[data-found]").forEach(button => button.addEventListener("click", e => {
+  list.querySelectorAll(".cover").forEach(image => image.addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation();
+    openCover(image);
+  }));
+
+  list.querySelectorAll("[data-found]").forEach(button => button.addEventListener("click", e => {
     e.preventDefault(); e.stopPropagation();
     const id = button.getAttribute("data-found");
     found.has(id) ? found.delete(id) : found.add(id);
@@ -149,7 +176,10 @@ function render(){
     render();
   }));
 }
-closeCoverButton.addEventListener("click",closeCover);\ncoverModal.addEventListener("click",e => { if (e.target === coverModal) closeCover(); });\ndocument.addEventListener("keydown",e => { if (e.key === "Escape" && !coverModal.hidden) closeCover(); });\nsearch.addEventListener("input",render);
+closeCoverButton.addEventListener("click",closeCover);
+coverModal.addEventListener("click",e => { if (e.target === coverModal) closeCover(); });
+document.addEventListener("keydown",e => { if (e.key === "Escape" && !coverModal.hidden) closeCover(); });
+search.addEventListener("input",render);
 publisherFilter.addEventListener("change",render);
 recentBtn.addEventListener("click",() => { recentOnly = true; render(); });
 allBtn.addEventListener("click",() => { recentOnly = false; render(); });
