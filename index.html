@@ -15,7 +15,7 @@
     h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1;margin:8px 0 10px;letter-spacing:-.04em}
     header p{color:var(--muted);margin:0;max-width:650px}
     .count{color:var(--muted);white-space:nowrap}
-    .toolbar{display:flex;gap:12px;margin:26px 0 20px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 20px}
     input[type=search],select{min-width:0;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:13px 15px;border-radius:12px;font:inherit}
     input[type=search]{flex:1}
     input::placeholder{color:#7f8a97}
@@ -63,7 +63,7 @@
     <button id="allBtn" type="button" class="active" aria-pressed="true">All books</button>
   </div>
   <section class="list" id="list" aria-label="Comic books to look for"></section>
-  <footer>Sale prices change and vary by condition. Use completed raw sales as a check; asking prices are not sold values. "Found" marks are saved in this browser.</footer>
+  <footer>Approximate values are supplied with each entry. Found marks are saved in this browser.</footer>
 </main>
 <script>
 const comics = [
@@ -91,7 +91,6 @@ const allBtn = document.getElementById("allBtn");
 let recentOnly = false;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(){
-  const selectedPublisher = publisherFilter.value;
   const publishers = [...new Set(comics.map(c => c.publisher))].sort((a,b) => a.localeCompare(b));
   const previousPublisher = publisherFilter.value;
   publisherFilter.innerHTML = '<option value="">All publishers</option>' + publishers.map(p => '<option value="' + esc(p) + '">' + esc(p) + '</option>').join("");
